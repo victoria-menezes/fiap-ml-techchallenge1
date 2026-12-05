@@ -9,7 +9,7 @@ import numpy as np
 import sklearn
 from sklearn.metrics import average_precision_score
 
-from utils import create_path_from_root, path_from_root
+from utils import create_path_from_root, get_path_from_root
 
 
 def _json_default(
@@ -100,3 +100,21 @@ def save_champion(
     (path_out / metadata_name).write_text(
         json.dumps(metadata, indent = 2, default = _json_default), encoding = 'utf-8'
     )
+
+def load_champion(
+        name : str = 'champion',
+        input_dir : str = 'models'
+    ) -> dict:
+    path_in = get_path_from_root(input_dir)
+
+    file_name = f'{name}.joblib'
+    metadata_name = f'{name}_metadata.json'
+    metadata : dict
+
+    with open(path_in / metadata_name, 'r') as f:
+        metadata = json.load(f)
+
+    return {
+        'model':joblib.load(path_in / file_name),
+        'metadata':metadata
+    }

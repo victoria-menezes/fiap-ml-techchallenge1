@@ -7,7 +7,7 @@ def get_project_root() -> Path:
 
     return project_root
 
-def path_from_root(
+def get_path_from_root(
         relative_path : Path | str,
 ) -> Path:
     path_full = get_project_root() / relative_path
@@ -16,7 +16,7 @@ def path_from_root(
 def create_path_from_root(
         relative_path : Path | str
     ):
-    path = path_from_root(relative_path)
+    path = get_path_from_root(relative_path)
     ext = path.suffix
 
     if ext == '':

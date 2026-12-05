@@ -30,7 +30,7 @@ class TestPathFromRoot:
 
         monkeypatch.setattr(utils, "get_project_root", lambda: tmp_path)
         self.tmp_path = tmp_path
-        self.result = utils.path_from_root('data')
+        self.result = utils.get_path_from_root('data')
         self.expected : Path = self.tmp_path / 'data'
     
     def test_path_from_root_returns_path(self):

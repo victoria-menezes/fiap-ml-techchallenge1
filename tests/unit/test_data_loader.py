@@ -43,8 +43,8 @@ class TestLoadChurnData:
             case '.parquet':
                 self.dummy_df.to_parquet(filepath)
 
-        # mock path_from_root
-        monkeypatch.setattr(utils, "path_from_root", lambda p:filepath)
+        # mock get_path_from_root
+        monkeypatch.setattr(utils, "get_path_from_root", lambda p:filepath)
 
         # call and assert
         result = load_churn_data(filepath)
@@ -78,8 +78,8 @@ class TestExportChurnData:
         filepath : Path = self.tmp_path / file_name
         ext : str = filepath.suffix
 
-        # mock path_from_root
-        monkeypatch.setattr(utils, "path_from_root", lambda p:filepath)
+        # mock get_path_from_root
+        monkeypatch.setattr(utils, "get_path_from_root", lambda p:filepath)
         export_churn_data(
             df = self.dummy_df,
             filepath = filepath
