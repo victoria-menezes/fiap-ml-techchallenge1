@@ -8,7 +8,7 @@ import shutil
 import kagglehub
 from kagglehub.exceptions import KaggleApiHTTPError
 
-from telco_churn.utils.utils import get_path_from_root
+from telco_churn.utils.paths import get_path_from_root
 
 logger : logging.Logger = logging.getLogger(__name__)
 

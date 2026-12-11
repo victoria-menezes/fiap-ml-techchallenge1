@@ -2,12 +2,12 @@ import pytest
 from pathlib import Path
 import pandas as pd
 
-from telco_churn.data_loader import (
+from telco_churn.data.loader import (
     load_churn_data,
     export_churn_data,
     format_column_names
     )
-import telco_churn.utils.utils as utils
+import telco_churn.utils.paths as paths
 
 class TestLoadChurnData:
     @pytest.fixture(autouse = True)
@@ -44,7 +44,7 @@ class TestLoadChurnData:
                 self.dummy_df.to_parquet(filepath)
 
         # mock get_path_from_root
-        monkeypatch.setattr(utils, "get_path_from_root", lambda p:filepath)
+        monkeypatch.setattr(paths, "get_path_from_root", lambda p:filepath)
 
         # call and assert
         result = load_churn_data(filepath)
@@ -79,7 +79,7 @@ class TestExportChurnData:
         ext : str = filepath.suffix
 
         # mock get_path_from_root
-        monkeypatch.setattr(utils, "get_path_from_root", lambda p:filepath)
+        monkeypatch.setattr(paths, "get_path_from_root", lambda p:filepath)
         export_churn_data(
             df = self.dummy_df,
             filepath = filepath

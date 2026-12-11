@@ -1,7 +1,7 @@
 # src/data_loader.py
 import pandas as pd
 from pathlib import Path
-from telco_churn.utils.utils import get_path_from_root, create_path_from_root, format_column_name
+from telco_churn.utils.paths import get_path_from_root, create_path_from_root, format_column_name
 
 def load_churn_data(
     filepath : Path | str

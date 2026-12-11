@@ -2,8 +2,8 @@
 |---|---|
 | **Nome / versão** | churn-rfc-v1.0 |
 | **Tipo** | **RandomForestClassifier** (`scikit-learn`), dentro de um `Pipeline` com pré-processamento |
-| **Data de treino** | 2026-Nov-01 |
-| **Autores** | **[preencher: nomes do grupo]** |
+| **Data de treino** | 2026-Dec-11 |
+| **Autores** | Victoria Menezes |
 | **Artefato** | `models/champion.joblib` |
 | **Metadata** | `models/champion_metadata.json` |
 | **Reprodutibilidade** | `SEED = 4586`; dependências em `pyproject.toml` |

@@ -28,7 +28,7 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.preprocessing import StandardScaler
 
 # custom modules
-from telco_churn.data_loader import format_column_names
+from telco_churn.data.loader import format_column_names
 
 _TARGET: str = 'Churn Value'
 

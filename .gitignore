@@ -11,6 +11,6 @@ createfolders.bat
 backup/
 __pycache__/
 .pytest_cache/
-data
+/data
 
 htmlcov

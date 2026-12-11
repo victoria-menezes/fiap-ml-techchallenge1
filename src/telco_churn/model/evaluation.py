@@ -45,7 +45,7 @@ from sklearn.model_selection import (
 )
 from sklearn.pipeline import Pipeline
 
-from telco_churn.data_visualizer import (
+from telco_churn.data.visualizer import (
     plot_line_chart,
     create_fig,
     fig_suptitle_format,

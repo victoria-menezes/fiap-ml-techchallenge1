@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from telco_churn.api.schemas import CustomerData, PredictionResponse
-from telco_churn.registry import load_champion
-from telco_churn.predict import predict_churn
+from telco_churn.model.registry import load_champion
+from telco_churn.model.predict import predict_churn
 
 champion = load_champion()
 app = FastAPI()

@@ -1,12 +1,12 @@
 import pytest
-import telco_churn.utils.utils as utils
+import telco_churn.utils.paths as paths
 from pathlib import Path
 
 class TestGetProjectRoot:
     @pytest.fixture(autouse=True)
     def setup(self):
         """Runs automatically before each test method in the class"""
-        self.result = utils.get_project_root()
+        self.result = paths.get_project_root()
 
     def test_get_project_root_returns_path(self):
         """Verify the function returns a pathlib.Path instance"""
@@ -28,9 +28,9 @@ class TestPathFromRoot:
         Mocks get_project_root() to return a clean temporary directory
         """
 
-        monkeypatch.setattr(utils, "get_project_root", lambda: tmp_path)
+        monkeypatch.setattr(paths, "get_project_root", lambda: tmp_path)
         self.tmp_path = tmp_path
-        self.result = utils.get_path_from_root('data')
+        self.result = paths.get_path_from_root('data')
         self.expected : Path = self.tmp_path / 'data'
     
     def test_path_from_root_returns_path(self):
@@ -55,7 +55,7 @@ class TestHandleSpecialCharacters:
     )
     def test_handle_special_characters_success(self, input_string, input_lowercase, expected):
         """Verifies the function outputs expected results"""
-        assert utils.handle_special_characters(input_string, input_lowercase) == expected
+        assert paths.handle_special_characters(input_string, input_lowercase) == expected
 
 class TestFormatColumnName:
     @pytest.mark.parametrize(
@@ -67,7 +67,7 @@ class TestFormatColumnName:
     )
     def test_format_column_name_success(self, input_string, input_lowercase, expected):
         """Verifies the function outputs expected results"""
-        assert utils.format_column_name(input_string, input_lowercase) == expected
+        assert paths.format_column_name(input_string, input_lowercase) == expected
 
 class TestRemoveDoubleSpaces:
     @pytest.mark.parametrize(
@@ -79,4 +79,4 @@ class TestRemoveDoubleSpaces:
     )
     def test_remove_double_spaces_success(self, input_string, expected):
         """Verifies the function outputs expected results"""
-        assert utils.remove_double_spaces(input_string) == expected
+        assert paths.remove_double_spaces(input_string) == expected
