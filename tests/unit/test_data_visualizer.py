@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from data_visualizer import (
+from telco_churn.data_visualizer import (
     defaults_ax_title,
     defaults_fig_title,
     create_fig,

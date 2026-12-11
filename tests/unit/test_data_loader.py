@@ -2,12 +2,12 @@ import pytest
 from pathlib import Path
 import pandas as pd
 
-from data_loader import (
+from telco_churn.data_loader import (
     load_churn_data,
     export_churn_data,
     format_column_names
     )
-import utils
+import telco_churn.utils as utils
 
 class TestLoadChurnData:
     @pytest.fixture(autouse = True)

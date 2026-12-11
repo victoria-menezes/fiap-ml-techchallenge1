@@ -1,5 +1,5 @@
 import pytest
-import utils
+import telco_churn.utils as utils
 from pathlib import Path
 
 class TestGetProjectRoot:
