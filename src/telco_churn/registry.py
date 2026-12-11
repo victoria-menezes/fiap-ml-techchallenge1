@@ -3,13 +3,14 @@
 import json
 import platform
 from datetime import date
+from datetime import datetime
 
 import joblib
 import numpy as np
 import sklearn
 from sklearn.metrics import average_precision_score
 
-from telco_churn.utils import create_path_from_root, get_path_from_root
+from telco_churn.utils.utils import create_path_from_root, get_path_from_root
 
 
 def _json_default(
@@ -22,6 +23,19 @@ def _json_default(
     if isinstance(obj, np.ndarray):
         return obj.tolist() # returns as a list
     raise TypeError(f'Not serializable: {type(obj)}')
+
+def set_champion_as_backup():
+    folder = 'models'
+    folder_backup = 'models/backup'
+    name = 'champion'
+
+    get_path_from_root(folder_backup).mkdir(exist_ok=True)
+    metadata = get_path_from_root(f'{folder}/{name}_metadata.json')
+    champion = get_path_from_root(f'{folder}/{name}.joblib')
+
+    if metadata.exists() and champion.exists():
+        metadata.rename(get_path_from_root(f'{folder_backup}/{name}-backup-{datetime.today().strftime('%Y%m%d%H%M%S')}.json'))
+        champion.rename(get_path_from_root(f'{folder_backup}/{name}-backup-{datetime.today().strftime('%Y%m%d%H%M%S')}.joblib'))
 
 def save_champion(
         name : str,
@@ -65,6 +79,7 @@ def save_champion(
     results = grid_results[name]
     grid_search, stats = results['grid_search'], results['stats']
 
+    set_champion_as_backup()
     joblib.dump(grid_search.best_estimator_, path_out / file_name)
 
     metadata : dict = {

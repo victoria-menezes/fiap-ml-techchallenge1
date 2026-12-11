@@ -3,7 +3,7 @@ import re
 
 ##
 def get_project_root() -> Path:
-    project_root : Path = Path(__file__).resolve().parent.parent
+    project_root : Path = Path(__file__).parents[3]
 
     return project_root
 

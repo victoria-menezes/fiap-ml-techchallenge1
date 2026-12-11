@@ -7,7 +7,7 @@ from telco_churn.data_loader import (
     export_churn_data,
     format_column_names
     )
-import telco_churn.utils as utils
+import telco_churn.utils.utils as utils
 
 class TestLoadChurnData:
     @pytest.fixture(autouse = True)
