@@ -8,7 +8,7 @@ import shutil
 import kagglehub
 from kagglehub.exceptions import KaggleApiHTTPError
 
-from telco_churn.utils.paths import get_path_from_root
+from telco_churn.utils.paths import get_strpath_from_root
 
 logger : logging.Logger = logging.getLogger(__name__)
 
@@ -29,7 +29,7 @@ def sha256_of_file(
     return digest.hexdigest()
 
 def download_churn_data(
-        output_path : Path = get_path_from_root('data/raw'),
+        output_path : Path = get_strpath_from_root('data/raw'),
         *,
         force : bool = False,
         expected_sha256 : str | None = EXPECTED_SHA256

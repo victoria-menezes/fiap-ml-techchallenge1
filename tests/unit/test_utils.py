@@ -22,16 +22,10 @@ class TestGetProjectRoot:
 
 class TestPathFromRoot:
     @pytest.fixture(autouse=True)
-    def setup_mock_root(self, monkeypatch, tmp_path):
-        """
-        Runs automatically before each test method in the class
-        Mocks get_project_root() to return a clean temporary directory
-        """
-
-        monkeypatch.setattr(paths, "get_project_root", lambda: tmp_path)
-        self.tmp_path = tmp_path
-        self.result = paths.get_path_from_root('data')
-        self.expected : Path = self.tmp_path / 'data'
+    def setup(self, mock_project_root: Path) -> None:
+        """Runs before each test method"""
+        self.result: Path = paths.get_strpath_from_root('data')
+        self.expected: Path = mock_project_root / 'data'
     
     def test_path_from_root_returns_path(self):
         """Verify the function returns a pathlib.Path instance"""
