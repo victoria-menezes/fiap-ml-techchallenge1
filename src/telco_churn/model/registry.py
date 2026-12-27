@@ -10,7 +10,7 @@ import numpy as np
 import sklearn
 from sklearn.metrics import average_precision_score
 
-from telco_churn.utils.paths import create_path_from_root, get_path_from_root
+from telco_churn.utils.paths import create_path_from_root, get_strpath_from_root
 
 
 def _json_default(
@@ -29,13 +29,13 @@ def set_champion_as_backup():
     folder_backup = 'models/backup'
     name = 'champion'
 
-    get_path_from_root(folder_backup).mkdir(exist_ok=True)
-    metadata = get_path_from_root(f'{folder}/{name}_metadata.json')
-    champion = get_path_from_root(f'{folder}/{name}.joblib')
+    get_strpath_from_root(folder_backup).mkdir(exist_ok=True)
+    metadata = get_strpath_from_root(f'{folder}/{name}_metadata.json')
+    champion = get_strpath_from_root(f'{folder}/{name}.joblib')
 
     if metadata.exists() and champion.exists():
-        metadata.rename(get_path_from_root(f'{folder_backup}/{name}-backup-{datetime.today().strftime('%Y%m%d%H%M%S')}.json'))
-        champion.rename(get_path_from_root(f'{folder_backup}/{name}-backup-{datetime.today().strftime('%Y%m%d%H%M%S')}.joblib'))
+        metadata.rename(get_strpath_from_root(f'{folder_backup}/{name}-backup-{datetime.today().strftime('%Y%m%d%H%M%S')}.json'))
+        champion.rename(get_strpath_from_root(f'{folder_backup}/{name}-backup-{datetime.today().strftime('%Y%m%d%H%M%S')}.joblib'))
 
 def save_champion(
         name : str,
@@ -120,7 +120,7 @@ def load_champion(
         name : str = 'champion',
         input_dir : str = 'models'
     ) -> dict:
-    path_in = get_path_from_root(input_dir)
+    path_in = get_strpath_from_root(input_dir)
 
     file_name = f'{name}.joblib'
     metadata_name = f'{name}_metadata.json'

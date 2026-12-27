@@ -2,21 +2,30 @@ from pathlib import Path
 import re
 
 ##
-def get_project_root() -> Path:
-    project_root : Path = Path(__file__).parents[3]
+def get_project_root(depth : int = 3) -> Path:
+    return Path(__file__).resolve().parents[depth]
 
-    return project_root
+def get_strpath_from_root(
+        path : str | Path,
+        depth : int = 3,
+        error_on_out_of_scope : bool = True
+    ) -> Path:
+    """Returns an absolute path"""
+    root = get_project_root(depth=depth)
+    candidate = Path(path)
 
-def get_path_from_root(
-        relative_path : Path | str,
-) -> Path:
-    path_full = get_project_root() / relative_path
-    return path_full
+    resolved = candidate.resolve() if candidate.is_absolute() else (root / candidate)
+
+    if error_on_out_of_scope and not resolved.is_relative_to(root):
+        raise ValueError(f'Path escapes project root: {path}')
+
+    return resolved
 
 def create_path_from_root(
-        relative_path : Path | str
-    ):
-    path = get_path_from_root(relative_path)
+        relative_path : str | Path
+    ) -> Path:
+    """Creates the path, ignores files"""
+    path = get_strpath_from_root(relative_path)
     ext = path.suffix
 
     if ext == '':

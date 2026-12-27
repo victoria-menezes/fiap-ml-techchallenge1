@@ -20,6 +20,9 @@ telco_churn = "telco_churn:main"
 [tool.uv.build-backend]
 module-name = "telco_churn"
 
+[tool.pytest.ini_options]
+markers = ['integration: needs network access to Kaggle']
+
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"

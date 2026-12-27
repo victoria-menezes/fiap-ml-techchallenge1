@@ -11,7 +11,7 @@ import telco_churn.utils.paths as paths
 
 class TestLoadChurnData:
     @pytest.fixture(autouse = True)
-    def setup(self, tmp_path):
+    def setup(self, mock_project_root : Path):
         """Runs before each test method"""
         self.dummy_df : pd.DataFrame = pd.DataFrame(
             {
@@ -20,7 +20,7 @@ class TestLoadChurnData:
                 'churned':[1, 0, 1, 1]
             }
         )
-        self.tmp_path : Path = tmp_path
+        self.tmp_path : Path = mock_project_root
 
     @pytest.mark.parametrize(
             "file_name", [
@@ -43,9 +43,6 @@ class TestLoadChurnData:
             case '.parquet':
                 self.dummy_df.to_parquet(filepath)
 
-        # mock get_path_from_root
-        monkeypatch.setattr(paths, "get_path_from_root", lambda p:filepath)
-
         # call and assert
         result = load_churn_data(filepath)
         assert isinstance(result, pd.DataFrame)
@@ -53,17 +50,17 @@ class TestLoadChurnData:
         assert len(result) == 4
 
 class TestExportChurnData:
-    @pytest.fixture(autouse = True)
-    def setup(self, tmp_path):
+    @pytest.fixture(autouse=True)
+    def setup(self, mock_project_root: Path) -> None:
         """Runs before each test method"""
-        self.dummy_df : pd.DataFrame = pd.DataFrame(
+        self.dummy_df: pd.DataFrame = pd.DataFrame(
             {
                 'customer_id': [1, 3, 432, 2],
-                'category':['A', 'B', None, 'B'],
-                'churned':[1, 0, 1, 1]
+                'category': ['A', 'B', None, 'B'],
+                'churned': [1, 0, 1, 1]
             }
         )
-        self.tmp_path : Path = tmp_path
+        self.tmp_path: Path = mock_project_root
 
     @pytest.mark.parametrize(
         "file_name", [
@@ -78,8 +75,8 @@ class TestExportChurnData:
         filepath : Path = self.tmp_path / file_name
         ext : str = filepath.suffix
 
-        # mock get_path_from_root
-        monkeypatch.setattr(paths, "get_path_from_root", lambda p:filepath)
+        # mock get_strpath_from_root
+        monkeypatch.setattr(paths, "get_strpath_from_root", lambda p:filepath)
         export_churn_data(
             df = self.dummy_df,
             filepath = filepath
