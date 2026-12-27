@@ -23,5 +23,12 @@ def post_predict(customer : CustomerData):
     return prediction[0]
 
 @app.get('/health')
-def read_health():
-    return {'message': 'Hello, world!'}
+def read_health() -> dict[str, str]:
+    """
+    Tells whether the API is running.
+
+    Returns
+    ---
+    dict[str, str]
+    """
+    return {'status': 'ok'}

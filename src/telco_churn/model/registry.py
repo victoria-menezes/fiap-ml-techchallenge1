@@ -30,12 +30,15 @@ def set_champion_as_backup():
     name = 'champion'
 
     get_strpath_from_root(folder_backup).mkdir(exist_ok=True)
+    timestamp: str = datetime.today().strftime('%Y%m%d%H%M%S')
+    backup_name: str = f'{folder_backup}/{name}-backup-{timestamp}'
+
     metadata = get_strpath_from_root(f'{folder}/{name}_metadata.json')
     champion = get_strpath_from_root(f'{folder}/{name}.joblib')
 
     if metadata.exists() and champion.exists():
-        metadata.rename(get_strpath_from_root(f'{folder_backup}/{name}-backup-{datetime.today().strftime('%Y%m%d%H%M%S')}.json'))
-        champion.rename(get_strpath_from_root(f'{folder_backup}/{name}-backup-{datetime.today().strftime('%Y%m%d%H%M%S')}.joblib'))
+        metadata.rename(get_strpath_from_root(f'{backup_name}.json'))
+        champion.rename(get_strpath_from_root(f'{backup_name}.joblib'))
 
 def save_champion(
         name : str,
