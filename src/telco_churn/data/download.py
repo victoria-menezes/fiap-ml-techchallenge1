@@ -103,5 +103,3 @@ def download_churn_data(
                 f"Checksum mismatch for {output_file.name}: expected {expected_sha256}, got {new_sha256}"
             )
     return output_file
-
-download_churn_data()
