@@ -23,4 +23,23 @@ jobs:
         run: uv sync --all-extras --dev
 
       - name: Run pytest
-        run: uv run pytest -v
+        run: uv run pytest -v -n 'not integration'
+    
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+ 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+          enable-cache: true
+ 
+      - name: Install dependencies
+        run: uv sync
+ 
+      - name: Run Kaggle integration test
+        run: uv run pytest -v -m integration
