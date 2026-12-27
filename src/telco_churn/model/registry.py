@@ -10,7 +10,7 @@ import numpy as np
 import sklearn
 from sklearn.metrics import average_precision_score
 
-from telco_churn.utils.utils import create_path_from_root, get_path_from_root
+from telco_churn.utils.paths import create_path_from_root, get_path_from_root
 
 
 def _json_default(
